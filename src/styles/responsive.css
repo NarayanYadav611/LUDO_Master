@@ -1,0 +1,170 @@
+/* Responsive Layout Styles */
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.main-game-container {
+  flex: 1;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 3-Column Desktop Layout */
+.gameplay-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.layout-col-players {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.layout-col-board {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.layout-col-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* TABLET BREAKPOINT (<= 1180px) */
+@media (max-width: 1180px) {
+  .gameplay-grid {
+    grid-template-columns: 1fr 340px;
+  }
+
+  .layout-col-players {
+    grid-column: 1 / span 2;
+    order: 3;
+  }
+
+  .players-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .layout-col-board {
+    grid-column: 1;
+    order: 1;
+  }
+
+  .layout-col-sidebar {
+    grid-column: 2;
+    order: 2;
+  }
+}
+
+/* MOBILE BREAKPOINT (<= 768px) */
+@media (max-width: 768px) {
+  .main-game-container {
+    padding: 12px;
+    gap: 16px;
+  }
+
+  .game-header {
+    padding: 12px 14px;
+  }
+
+  .header-brand .brand-title {
+    font-size: 1.15rem;
+  }
+
+  .header-brand .brand-subtitle,
+  .header-badges {
+    display: none;
+  }
+
+  .btn-header-secondary .btn-label,
+  .btn-header-primary .btn-label {
+    display: none;
+  }
+
+  .gameplay-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .layout-col-board {
+    width: 100%;
+    order: 1;
+  }
+
+  .classic-board-wrapper {
+    padding: 6px;
+    border-radius: var(--radius-lg);
+  }
+
+  .base-inner-card {
+    padding: 4px;
+  }
+
+  .base-pocket {
+    width: 26px;
+    height: 26px;
+  }
+
+  .ludo-piece {
+    width: 22px;
+    height: 22px;
+  }
+
+  .piece-body {
+    width: 18px;
+    height: 18px;
+  }
+
+  .layout-col-sidebar {
+    width: 100%;
+    order: 2;
+  }
+
+  .layout-col-players {
+    width: 100%;
+    order: 3;
+  }
+
+  .players-cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .player-count-buttons {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* SMALL MOBILE (<= 480px) */
+@media (max-width: 480px) {
+
+  .classic-board-wrapper {
+    padding: 4px;
+  }
+
+  .dice-cube-container {
+    width: 68px;
+    height: 68px;
+  }
+
+  .base-player-name {
+    display: none;
+  }
+}
