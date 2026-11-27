@@ -7,6 +7,27 @@ Supports **2, 3, and 4 local players** on the same device with the traditional *
 
 ---
 
+## 📸 Screenshots & Gameplay Preview
+
+### 1. Interactive 15×15 Board & Live Gameplay
+Active turn indicator, pulsing legal move indicators, 3D dice panel, real-time scorecards, and live event ledger.
+
+![Ludo Master Gameplay Overview](docs/screenshots/gameplay-overview.jpg)
+
+### 2. Piece Capture & Automatic Scoring Engine
+Real-time capture mechanics: opponent pieces sent back to base, extra turns granted, and automated score deductions (`-5 pts`) logged in the activity feed.
+
+![Ludo Master Capture and Scoring](docs/screenshots/capture-and-scoring.jpg)
+
+### 3. New Game Setup Modal
+Configurable 2, 3, or 4 player modes with customizable player names and avatars.
+
+<p align="center">
+  <img src="docs/screenshots/game-setup-modal.jpg" alt="New Game Setup Modal" width="550" />
+</p>
+
+---
+
 ## 🌟 Key Features
 
 - **Multi-Player Support (2 to 4 Players)**:
@@ -195,4 +216,5 @@ npm test
 5. **Home Lane**: After completing the track loop, pieces turn into their player-colored home lane.
 6. **Exact Finish**: Entering the center finish requires an exact dice roll. Overshooting is prohibited.
 7. **Winning**: The first player to finish all 4 pieces wins the game.
+
 
