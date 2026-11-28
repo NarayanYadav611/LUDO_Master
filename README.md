@@ -1,4 +1,4 @@
-#  Ludo Master — Complete 2 to 4 Player Casual Board Game
+# Ludo Master — Complete 2 to 4 Player Casual Board Game
 
 A complete, production-quality, responsive single-page web implementation of the classic casual board game **Ludo**, architected with **React 18**, **Vite**, and **Web Audio API**.
 
@@ -7,43 +7,61 @@ Supports **2, 3, and 4 local players** on the same device with the traditional *
 
 ---
 
-##  Screenshots & Gameplay Preview
+## Screenshots
 
-### 1. Interactive 15×15 Board & Live Gameplay
-Active turn indicator, pulsing legal move indicators, 3D dice panel, real-time scorecards, and live event ledger.
+### Main Game Interface
+Complete overview of the desktop interface featuring the 15×15 board, active turn banner, four player scorecards with clean numeric scoring, 3D animated dice panel, and real-time activity ledger.
 
-![Ludo Master Gameplay Overview](docs/screenshots/gameplay-overview.jpg)
+![Main Game Interface](docs/screenshots/main-game.png)
 
-### 2. Piece Capture & Automatic Scoring Engine
-Real-time capture mechanics: opponent pieces sent back to base, extra turns granted, and automated score deductions (`-5 pts`) logged in the activity feed.
+### Classic 15×15 Ludo Board
+High-resolution view of the mathematical 15×15 grid layout with colored home bases (Red, Blue, Green, Yellow), 52 perimeter track cells, safe star squares, colored home columns, and center finish.
 
-![Ludo Master Capture and Scoring](docs/screenshots/capture-and-scoring.jpg)
+![Classic 15x15 Ludo Board](docs/screenshots/game-board.png)
 
-### 3. New Game Setup Modal
-Configurable 2, 3, or 4 player modes with customizable player names and avatars.
+### Player Scoreboard
+Clean, minimal player scorecards displaying player identity, avatar, piece distribution across Base, Board, and Home, and real-time automated score tracking.
 
-<p align="center">
-  <img src="docs/screenshots/game-setup-modal.jpg" alt="New Game Setup Modal" width="550" />
-</p>
+![Player Scoreboard](docs/screenshots/player-scoreboard.png)
+
+### Coin Jumping Animation
+Pawns visibly hopping along their path with a parabolic elevation arc and natural landing squash-and-stretch during cell-to-cell movement.
+
+![Coin Jumping Animation](docs/screenshots/coin-movement.png)
+
+### New Game Setup
+Configuration modal enabling selection between 2, 3, and 4 players with custom player names and avatar selection before match start.
+
+![New Game Setup Modal](docs/screenshots/player-setup.png)
+
+### Champion Victory Modal
+Celebration dialog displayed when a player navigates all four pieces into the center finish, highlighting match statistics and victory actions.
+
+![Champion Victory Screen](docs/screenshots/winner-screen.png)
+
+### Responsive Mobile Layout
+Optimized vertical layout designed for mobile devices and tablets, maintaining touch targets of at least 44px without horizontal overflow.
+
+![Responsive Mobile Layout](docs/screenshots/mobile-view.png)
 
 ---
 
-##  Key Features
+## Key Features
 
 - **Multi-Player Support (2 to 4 Players)**:
   - Supports 2, 3, or 4 local players.
   - Interactive **New Game Setup Modal** to configure player counts (2, 3, or 4), custom names, and avatars.
   - Classic 15×15 board engine with Red, Blue, Green, and Yellow houses.
-- **Complete Ludo Rules & Game Mechanics**:
+- **Complete Ludo Rules and Game Mechanics**:
   - **Coin Jumping Animation**: Smooth, polished step-by-step upward arc animation as coins hop across cells, landing with natural squash-and-stretch.
   - **Base Release**: Pieces require a roll of **6** to enter the track from their home pocket.
   - **Legal Move Highlighter**: Eligible pieces glow and pulse when a valid move is available.
   - **Captures**: Landing on an opponent piece on a non-safe track square captures it, sending it back to base and awarding an extra turn.
-  - **Safe Squares**: Starting squares and star-marked squares (★) provide complete immunity against captures.
-  - **Home Lanes & Exact Finish**: Dedicated colored lanes leading inward; center finish requires an exact dice roll without overshooting.
+  - **Safe Squares**: Starting squares and star-marked squares provide complete immunity against captures.
+  - **Home Lanes and Exact Finish**: Dedicated colored lanes leading inward; center finish requires an exact dice roll without overshooting.
   - **Extra Turns**: Earned on rolling a 6, capturing an opponent piece, or finishing a piece in the center.
   - **Consecutive Sixes Rule**: Rolling 3 consecutive 6s forfeits the turn to prevent infinite rolls.
-- **Automatic Scoring Engine & Clean Scoreboard**:
+- **Automatic Scoring Engine and Clean Scoreboard**:
   - **+10 Points**: Awarded to a player each time one of their pieces reaches home (transition to finished, once per piece).
   - **-5 Points**: Deducted from a player each time one of their pieces is captured by an opponent piece.
   - Minimal, clean scorecard displaying real-time player scores.
@@ -51,26 +69,26 @@ Configurable 2, 3, or 4 player modes with customizable player names and avatars.
 - **Interactive 3D-Styled Dice Panel**:
   - Realistic randomized dice roll (1–6) with shake and roll animation.
   - Global `Reset All Scores` with a confirmation modal (does not disturb the board).
-- **Snapshot-Based State Undo**:
-  - Full multi-step **Undo Move** restores the previous valid board state, piece coordinates, dice value, turn order, and scores.
+- **Snapshot-Based State Engine**:
+  - Pure state reducer maintaining immutable game state snapshots across turns, dice rolls, captures, finishes, and scores.
 - **Synthesized Web Audio Engine**:
   - Built-in audio effects using the Web Audio API without external audio files:
-    - Dice rattle & roll
+    - Dice rattle and roll
     - Soft piece step chime
     - Impact capture sound
     - Cheerful home lane finish chime
     - Triumphant victory fanfare
   - Persistent audio mute/unmute toggle saved to `localStorage`.
-- **Game History & Activity Feed**:
+- **Game History and Activity Feed**:
   - Real-time scrollable log with color indicators, timestamps, and event badges (rolls, moves, captures, finishes, winners).
-- **Responsive & Modern Design**:
+- **Responsive and Modern Design**:
   - Desktop 3-column layout (Scoreboard | Board | Dice & History).
-  - Tablet & Mobile layouts with touch targets >= 44px and no horizontal scrolling.
+  - Tablet and Mobile layouts with touch targets >= 44px and no horizontal scrolling.
   - Polished color palette: Red (`#EF4444`), Blue (`#3B82F6`), Green (`#22C55E`), Yellow (`#FACC15`), Purple (`#A855F7`), Orange (`#F97316`).
 
 ---
 
-##  Technology Stack
+## Technology Stack
 
 - **Frontend Framework**: [React 18](https://react.dev/)
 - **Build Tool**: [Vite 6](https://vitejs.dev/)
@@ -82,7 +100,7 @@ Configurable 2, 3, or 4 player modes with customizable player names and avatars.
 
 ---
 
-##  Project Structure
+## Project Structure
 
 ```text
 Mini project - Ludo/
@@ -108,11 +126,11 @@ Mini project - Ludo/
 │   │
 │   ├── game/
 │   │   ├── constants.js         # Color configurations, states, rules defaults, player presets
-│   │   ├── boardLayouts.js      # 15x15 grid mapping, 6-sector geometry, coordinate loops, validation
+│   │   ├── boardLayouts.js      # 15x15 grid mapping, coordinate loops, validation
 │   │   ├── movement.js          # Base release, step calculation, overshoot prevention, legal moves
 │   │   ├── captures.js          # Capture detection and safe zone immunity
 │   │   ├── turnManager.js       # Turn rotation, extra turns, and 3-sixes penalty
-│   │   ├── gameReducer.js       # Pure state reducer managing all actions and undo snapshots
+│   │   ├── gameReducer.js       # Pure state reducer managing all actions
 │   │   ├── gameUtils.js         # Piece initialization, visual stacking offsets, win checks
 │   │   └── gameEngine.js        # Engine facade, action creators, and board validators
 │   │
@@ -123,7 +141,7 @@ Mini project - Ludo/
 │   │
 │   ├── styles/
 │   │   ├── global.css           # CSS variables, typography, reset, modal styling
-│   │   ├── board.css            # 15x15 grid, cells, pawns, pulse glow, SVG styles
+│   │   ├── board.css            # 15x15 grid, cells, pawns, pulse glow, jumping animation
 │   │   ├── components.css       # Header, player cards, dice cube 3D animation, history
 │   │   └── responsive.css       # Breakpoints for desktop, tablet, and mobile
 │   │
@@ -148,7 +166,7 @@ Mini project - Ludo/
 
 ---
 
-##  How to Install and Run
+## How to Install and Run
 
 ### Prerequisites
 - Node.js (v18 or higher recommended; tested on v26)
@@ -186,9 +204,9 @@ npm run preview
 
 ---
 
-##  Automated Testing
+## Automated Testing
 
-A comprehensive suite of **39 automated tests** covering game geometry, rules, movement, turn management, captures, victory states, scoreboard, and UI components is included.
+A comprehensive suite of **52 automated tests** covering game geometry, rules, movement, turn management, captures, victory states, scoreboard, and UI components is included.
 
 Run all tests:
 ```bash
@@ -196,24 +214,22 @@ npm test
 ```
 
 ### Test Coverage Highlights:
-- **Board Layouts**: Verifies 15×15 grid dimensions, 52-cell continuous loop, 72-cell 6-sector loop, start coordinates, and 5-cell home lanes.
+- **Board Layouts**: Verifies 15×15 grid dimensions, 52-cell continuous loop, start coordinates, and 5-cell home lanes.
 - **Movement Engine**: Enforces release on 6, step advancement, exact home finish, overshoot prohibition, and legal move calculations.
-- **Captures**: Validates enemy piece capture, safe square immunity (starts & stars), and non-capture of friendly pieces.
+- **Captures**: Validates enemy piece capture, safe square immunity (starts and stars), and non-capture of friendly pieces.
 - **Turn Manager**: Validates standard rotation, bonus rolls on 6, bonus rolls on capture/finish, auto-pass on no moves, and 3-sixes penalty.
 - **Win Condition**: Detects when 4 pieces reach the finish and triggers `GAME_OVER`.
-- **Scoreboard & Undo**: Verifies `+1`, `-1` (non-negative floor), reset, and complete state restoration on undo.
+- **Scoreboard**: Verifies automatic scoring (+10 home finish, -5 capture deduction), reset scores, and score state persistence.
 - **UI Components**: Validates Header, Dice, PlayerCard, Setup Modal, Rules Modal, Settings, ClassicBoard, and full App mount.
 
 ---
 
-##  Official Game Rules
+## Official Game Rules
 
 1. **Entering the Board**: Each player starts with 4 pieces in base. Rolling a **6** allows a piece to leave base and occupy the starting square.
 2. **Clockwise Movement**: Pieces move clockwise along the perimeter track based on the dice value.
-3. **Safe Squares**: Starting squares and star squares (★) are safe. Pieces on safe squares cannot be captured.
+3. **Safe Squares**: Starting squares and star-marked squares are safe. Pieces on safe squares cannot be captured.
 4. **Captures**: Landing on an opponent piece on an unprotected track square captures it, sending it back to base and granting an extra turn.
 5. **Home Lane**: After completing the track loop, pieces turn into their player-colored home lane.
 6. **Exact Finish**: Entering the center finish requires an exact dice roll. Overshooting is prohibited.
 7. **Winning**: The first player to finish all 4 pieces wins the game.
-
-
