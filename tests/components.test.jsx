@@ -86,17 +86,14 @@ describe('UI Component Tests', () => {
     expect(screen.queryByLabelText('Subtract 1 score')).toBeNull();
   });
 
-  it('renders GameControls with Reset Scores and completely without Undo button', () => {
-    const onResetAllScores = vi.fn();
-    render(<GameControls onResetAllScores={onResetAllScores} />);
+  it('verifies Reset Scores and Undo buttons are completely absent from GameControls and App', () => {
+    const { container } = render(<GameControls />);
+    expect(container.firstChild).toBeNull();
 
-    expect(screen.getByText('Reset Scores')).toBeDefined();
-    // Verify Undo button is completely absent
+    render(<App />);
+    expect(screen.queryByText('Reset Scores')).toBeNull();
     expect(screen.queryByText('Undo Move')).toBeNull();
     expect(screen.queryByText(/Undo/i)).toBeNull();
-
-    fireEvent.click(screen.getByText('Reset Scores'));
-    expect(onResetAllScores).toHaveBeenCalled();
   });
 
   it('renders PlayerSetup modal and offers exactly 2, 3 and 4 players', () => {

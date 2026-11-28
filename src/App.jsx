@@ -4,14 +4,12 @@ import { Header } from './components/Header';
 import { GameBoard } from './components/GameBoard';
 import { PlayerCard } from './components/PlayerCard';
 import { Dice } from './components/Dice';
-import { GameControls } from './components/GameControls';
 import { GameStatus } from './components/GameStatus';
 import { RecentMoves } from './components/RecentMoves';
 import { PlayerSetup } from './components/PlayerSetup';
 import { RulesModal } from './components/RulesModal';
 import { SettingsModal } from './components/SettingsModal';
 import { WinnerModal } from './components/WinnerModal';
-import { ConfirmModal } from './components/ConfirmModal';
 import { GAME_STATUS } from './game/constants';
 
 import './styles/global.css';
@@ -28,7 +26,6 @@ export function App() {
     undoMove,
     adjustScore,
     resetPlayerScore,
-    resetAllScores,
     startNewGame,
     updateSettings,
     animatingPiece,
@@ -39,30 +36,8 @@ export function App() {
   const [isSetupOpen, setIsSetupOpen] = useState(false);
   const [isRulesOpen, setIsRulesOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [confirmConfig, setConfirmConfig] = useState({
-    isOpen: false,
-    title: '',
-    message: '',
-    confirmText: 'Confirm',
-    onConfirm: () => { },
-    isDanger: false,
-  });
 
   const currentPlayer = state.players[state.currentPlayerIndex] || state.players[0];
-
-  const handleOpenResetAllScores = () => {
-    setConfirmConfig({
-      isOpen: true,
-      title: 'Reset All Scores?',
-      message: 'This will reset manual scores for all players to zero. Board positions will not be affected.',
-      confirmText: 'Reset Scores',
-      isDanger: true,
-      onConfirm: () => {
-        resetAllScores();
-        setConfirmConfig((prev) => ({ ...prev, isOpen: false }));
-      },
-    });
-  };
 
   const handlePlayAgain = () => {
     // Restarts game with same players
@@ -137,10 +112,6 @@ export function App() {
               isAnimating={isAnimating}
             />
 
-            <GameControls
-              onResetAllScores={handleOpenResetAllScores}
-            />
-
             {/* Game History Activity Feed */}
             <RecentMoves history={state.gameHistory} />
           </section>
@@ -175,16 +146,6 @@ export function App() {
         onNewGame={() => {
           setIsSetupOpen(true);
         }}
-      />
-
-      <ConfirmModal
-        isOpen={confirmConfig.isOpen}
-        title={confirmConfig.title}
-        message={confirmConfig.message}
-        confirmText={confirmConfig.confirmText}
-        isDanger={confirmConfig.isDanger}
-        onConfirm={confirmConfig.onConfirm}
-        onCancel={() => setConfirmConfig((prev) => ({ ...prev, isOpen: false }))}
       />
     </div>
   );

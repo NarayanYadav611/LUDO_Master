@@ -9,37 +9,68 @@ Supports **2, 3, and 4 local players** on the same device with the traditional *
 
 ## Screenshots
 
-### Main Game Interface
-Complete overview of the desktop interface featuring the 15×15 board, active turn banner, four player scorecards with clean numeric scoring, 3D animated dice panel, and real-time activity ledger.
+### 1. Main Game Interface
+Complete overview of the desktop interface featuring the 15×15 board, active turn banner, four player scorecards with clean numeric scoring, 3D animated dice panel, and real-time activity ledger without any removed controls.
 
 ![Main Game Interface](docs/screenshots/main-game.png)
 
-### Classic 15×15 Ludo Board
+### 2. Classic 15×15 Game Board
 High-resolution view of the mathematical 15×15 grid layout with colored home bases (Red, Blue, Green, Yellow), 52 perimeter track cells, safe star squares, colored home columns, and center finish.
 
-![Classic 15x15 Ludo Board](docs/screenshots/game-board.png)
+![Classic 15x15 Game Board](docs/screenshots/game-board.png)
 
-### Player Scoreboard
-Clean, minimal player scorecards displaying player identity, avatar, piece distribution across Base, Board, and Home, and real-time automated score tracking.
+### 3. Player Scoreboard
+Clean, minimal player scorecards displaying player identity, avatar, piece distribution across Base, Board, and Home, and real-time automated score tracking with no unnecessary adjustment buttons.
 
 ![Player Scoreboard](docs/screenshots/player-scoreboard.png)
 
-### Coin Jumping Animation
-Pawns visibly hopping along their path with a parabolic elevation arc and natural landing squash-and-stretch during cell-to-cell movement.
+### 4. Dice and Game Controls
+Dedicated dice rolling section showing current turn status, 3D animated dice cube, and the primary roll action button with touch-friendly dimensions.
 
-![Coin Jumping Animation](docs/screenshots/coin-movement.png)
+![Dice and Game Controls](docs/screenshots/dice-controls.png)
 
-### New Game Setup
+### 5. Coin Movement Animation
+Pawns visibly hopping along their path with a parabolic elevation arc and natural landing squash-and-stretch during cell-to-cell movement across the board.
+
+![Coin Movement Animation](docs/screenshots/coin-animation.png)
+
+### 6. Score Addition: Before and After Reaching Home (+10 Points)
+Demonstration of the automated scoring engine awarding +10 points when a piece transitions from the home lane into the center finish.
+
+#### Score State Before Home Finish
+Player 1 has a piece poised at the final home lane cell (step 55), rolling a 1 to enter the center finish:
+
+![Score Before Increase](docs/screenshots/score-before-increase.png)
+
+#### Score State After Home Finish (+10)
+Piece enters the center finish, Player 1 score immediately updates to 10 points, and the event is recorded in the activity ledger:
+
+![Score After Increase](docs/screenshots/score-after-increase.png)
+
+### 7. Score Reduction: Before and After Piece Capture (-5 Points)
+Demonstration of the automated scoring penalty deducting -5 points from a player whose piece is captured on an unprotected track cell.
+
+#### Score State Before Capture
+Player 1 rolls a 2, targeting Player 2 piece positioned on an unprotected track square:
+
+![Score Before Decrease](docs/screenshots/score-before-decrease.png)
+
+#### Score State After Capture (-5)
+Player 1 lands on Player 2 piece, sending it back to base, granting an extra turn, and deducting 5 points from Player 2 (recorded in the activity ledger):
+
+![Score After Decrease](docs/screenshots/score-after-decrease.png)
+
+### 8. Champion Victory Screen
+Celebration dialog displayed when a player navigates all four pieces into the center finish, highlighting match statistics and victory actions.
+
+![Champion Victory Screen](docs/screenshots/winning-screen.png)
+
+### 9. Player Setup Screen
 Configuration modal enabling selection between 2, 3, and 4 players with custom player names and avatar selection before match start.
 
 ![New Game Setup Modal](docs/screenshots/player-setup.png)
 
-### Champion Victory Modal
-Celebration dialog displayed when a player navigates all four pieces into the center finish, highlighting match statistics and victory actions.
-
-![Champion Victory Screen](docs/screenshots/winner-screen.png)
-
-### Responsive Mobile Layout
+### 10. Responsive Mobile View
 Optimized vertical layout designed for mobile devices and tablets, maintaining touch targets of at least 44px without horizontal overflow.
 
 ![Responsive Mobile Layout](docs/screenshots/mobile-view.png)
@@ -65,10 +96,8 @@ Optimized vertical layout designed for mobile devices and tablets, maintaining t
   - **+10 Points**: Awarded to a player each time one of their pieces reaches home (transition to finished, once per piece).
   - **-5 Points**: Deducted from a player each time one of their pieces is captured by an opponent piece.
   - Minimal, clean scorecard displaying real-time player scores.
-  - Global `Reset All Scores` with confirmation dialog.
 - **Interactive 3D-Styled Dice Panel**:
   - Realistic randomized dice roll (1–6) with shake and roll animation.
-  - Global `Reset All Scores` with a confirmation modal (does not disturb the board).
 - **Snapshot-Based State Engine**:
   - Pure state reducer maintaining immutable game state snapshots across turns, dice rolls, captures, finishes, and scores.
 - **Synthesized Web Audio Engine**:
@@ -116,7 +145,6 @@ Mini project - Ludo/
 │   │   ├── PlayerCard.jsx       # Scorecard with piece progress and clean score display
 │   │   ├── PlayerSetup.jsx      # New game setup modal (2-4 players, custom names & avatars)
 │   │   ├── Dice.jsx             # Animated 3D dice cube
-│   │   ├── GameControls.jsx     # Reset scores control
 │   │   ├── GameStatus.jsx       # Turn indicator banner and status messages
 │   │   ├── RecentMoves.jsx      # Activity feed of game events
 │   │   ├── RulesModal.jsx       # Rules explanation modal
