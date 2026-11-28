@@ -19,10 +19,10 @@ High-resolution view of the mathematical 15×15 grid layout with colored home ba
 
 ![Classic 15x15 Game Board](docs/screenshots/game-board.png)
 
-### 3. Player Scoreboard
-Clean, minimal player scorecards displaying player identity, avatar, piece distribution across Base, Board, and Home, and real-time automated score tracking with no unnecessary adjustment buttons.
+### 3. Player Scoreboard (Updated)
+Clean, minimal player scorecards displaying player identity, avatar, piece distribution across Base, Board, and Home, and real-time automated score tracking. Reflects all UI modifications: no Undo button, no Reset Scores button, no plus/minus adjustment controls, and no sound controls.
 
-![Player Scoreboard](docs/screenshots/player-scoreboard.png)
+![Updated Player Scoreboard](docs/screenshots/player-scoreboard-updated.png)
 
 ### 4. Dice and Game Controls
 Dedicated dice rolling section showing current turn status, 3D animated dice cube, and the primary roll action button with touch-friendly dimensions.
@@ -34,46 +34,56 @@ Pawns visibly hopping along their path with a parabolic elevation arc and natura
 
 ![Coin Movement Animation](docs/screenshots/coin-animation.png)
 
-### 6. Score Addition: Before and After Reaching Home (+10 Points)
-Demonstration of the automated scoring engine awarding +10 points when a piece transitions from the home lane into the center finish.
-
-#### Score State Before Home Finish
-Player 1 has a piece poised at the final home lane cell (step 55), rolling a 1 to enter the center finish:
-
-![Score Before Increase](docs/screenshots/score-before-increase.png)
-
-#### Score State After Home Finish (+10)
-Piece enters the center finish, Player 1 score immediately updates to 10 points, and the event is recorded in the activity ledger:
-
-![Score After Increase](docs/screenshots/score-after-increase.png)
-
-### 7. Score Reduction: Before and After Piece Capture (-5 Points)
-Demonstration of the automated scoring penalty deducting -5 points from a player whose piece is captured on an unprotected track cell.
-
-#### Score State Before Capture
-Player 1 rolls a 2, targeting Player 2 piece positioned on an unprotected track square:
-
-![Score Before Decrease](docs/screenshots/score-before-decrease.png)
-
-#### Score State After Capture (-5)
-Player 1 lands on Player 2 piece, sending it back to base, granting an extra turn, and deducting 5 points from Player 2 (recorded in the activity ledger):
-
-![Score After Decrease](docs/screenshots/score-after-decrease.png)
-
-### 8. Champion Victory Screen
-Celebration dialog displayed when a player navigates all four pieces into the center finish, highlighting match statistics and victory actions.
-
-![Champion Victory Screen](docs/screenshots/winning-screen.png)
-
-### 9. Player Setup Screen
+### 6. Player Setup Screen
 Configuration modal enabling selection between 2, 3, and 4 players with custom player names and avatar selection before match start.
 
 ![New Game Setup Modal](docs/screenshots/player-setup.png)
 
-### 10. Responsive Mobile View
+### 7. Responsive Mobile View
 Optimized vertical layout designed for mobile devices and tablets, maintaining touch targets of at least 44px without horizontal overflow.
 
 ![Responsive Mobile Layout](docs/screenshots/mobile-view.png)
+
+---
+
+## Score Changes During Gameplay
+
+Demonstration of genuine in-game score updates governed by the automated scoring engine (+10 points for reaching home, -5 points when captured).
+
+### Score Increase: Reaching the Center Finish (+10 Points)
+Awarded once per piece when it successfully navigates the colored home lane and transitions into the center finish.
+
+#### Scoreboard Before Score Increase
+Player 1 piece is poised on the final home lane step (step 55) with a rolled 1, ready to enter the center finish. Score is currently 0.
+
+![Score Before Increase](docs/screenshots/score-before-increase.png)
+
+#### Scoreboard After Score Increase
+The piece enters the center finish. Player 1 score immediately updates to 10 points (+10), verified by the activity ledger event "Player 1's piece reached home: +10".
+
+![Score After Increase](docs/screenshots/score-after-increase.png)
+
+### Score Decrease: Piece Capture on Unprotected Square (-5 Points)
+Deducted from the owner of a piece whenever it is landed upon by an opponent piece on a non-safe track cell and sent back to base.
+
+#### Scoreboard Before Score Decrease
+Player 1 rolls a 2 targeting an opponent piece (Player 2) located on an unprotected track square. Both player scores are at 0.
+
+![Score Before Decrease](docs/screenshots/score-before-decrease.png)
+
+#### Scoreboard After Score Decrease
+Player 1 captures the opponent piece, sending it back to base. Player 2 score is immediately deducted by 5 points (-5, highlighted in red), verified by the activity ledger event "Player 2 piece captured: -5".
+
+![Score After Decrease](docs/screenshots/score-after-decrease.png)
+
+---
+
+## Winning State and Final Score
+
+### Champion Victory Announcement
+Displayed when a player successfully brings all 4 pieces to the center finish. The victory dialog presents the champion's name, trophy badge, completion statistics (4 / 4 pieces finished), and the final match score visible on the scoreboard.
+
+![Winning Screen and Final Score](docs/screenshots/winning-screen-final-score.png)
 
 ---
 
