@@ -19,10 +19,10 @@ High-resolution view of the mathematical 15×15 grid layout with colored home ba
 
 ![Classic 15x15 Game Board](docs/screenshots/game-board.png)
 
-### 3. Player Scoreboard (Updated)
+### 3. Player Scoreboard
 Clean, minimal player scorecards displaying player identity, avatar, piece distribution across Base, Board, and Home, and real-time automated score tracking. Reflects all UI modifications: no Undo button, no Reset Scores button, no plus/minus adjustment controls, and no sound controls.
 
-![Updated Player Scoreboard](docs/screenshots/player-scoreboard-updated.png)
+![Player Scoreboard](docs/screenshots/player-scoreboard-corrected.png)
 
 ### 4. Dice and Game Controls
 Dedicated dice rolling section showing current turn status, 3D animated dice cube, and the primary roll action button with touch-friendly dimensions.
@@ -56,12 +56,12 @@ Awarded once per piece when it successfully navigates the colored home lane and 
 #### Scoreboard Before Score Increase
 Player 1 piece is poised on the final home lane step (step 55) with a rolled 1, ready to enter the center finish. Score is currently 0.
 
-![Score Before Increase](docs/screenshots/score-before-increase.png)
+![Score Increase Before](docs/screenshots/score-increase-before.png)
 
 #### Scoreboard After Score Increase
 The piece enters the center finish. Player 1 score immediately updates to 10 points (+10), verified by the activity ledger event "Player 1's piece reached home: +10".
 
-![Score After Increase](docs/screenshots/score-after-increase.png)
+![Score Increase After](docs/screenshots/score-increase-after.png)
 
 ### Score Decrease: Piece Capture on Unprotected Square (-5 Points)
 Deducted from the owner of a piece whenever it is landed upon by an opponent piece on a non-safe track cell and sent back to base.
@@ -69,12 +69,12 @@ Deducted from the owner of a piece whenever it is landed upon by an opponent pie
 #### Scoreboard Before Score Decrease
 Player 1 rolls a 2 targeting an opponent piece (Player 2) located on an unprotected track square. Both player scores are at 0.
 
-![Score Before Decrease](docs/screenshots/score-before-decrease.png)
+![Score Decrease Before](docs/screenshots/score-decrease-before.png)
 
 #### Scoreboard After Score Decrease
 Player 1 captures the opponent piece, sending it back to base. Player 2 score is immediately deducted by 5 points (-5, highlighted in red), verified by the activity ledger event "Player 2 piece captured: -5".
 
-![Score After Decrease](docs/screenshots/score-after-decrease.png)
+![Score Decrease After](docs/screenshots/score-decrease-after.png)
 
 ---
 
