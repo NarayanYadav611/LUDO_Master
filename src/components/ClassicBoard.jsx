@@ -12,7 +12,7 @@ import {
 } from '../game/constants';
 import { BoardCell } from './BoardCell';
 import { Piece } from './Piece';
-import { getPieceVisualPositions } from '../game/gameUtils';
+import { getPieceVisualPositions, getPlayerPath } from '../game/gameUtils';
 
 export function ClassicBoard({
   pieces,
@@ -20,14 +20,46 @@ export function ClassicBoard({
   currentPlayer,
   legalMoves,
   onPieceClick,
+  animatingPiece = null,
 }) {
   const grid = useMemo(() => buildClassicBoardGrid(), []);
-  const visualOffsets = useMemo(() => getPieceVisualPositions(pieces, 'CLASSIC'), [pieces]);
+
+  // Compute pieces with animating piece at its current intermediate position
+  const displayPieces = useMemo(() => {
+    if (!animatingPiece) return pieces;
+    const original = pieces[animatingPiece.pieceId];
+    if (!original) return pieces;
+
+    const playerPath = getPlayerPath(original.playerColor);
+    const targetStep = animatingPiece.stepIndex;
+    const pathCell = playerPath[targetStep];
+
+    if (!pathCell) return pieces;
+
+    let nextState = PIECE_STATES.TRACK;
+    if (pathCell.type === CELL_TYPES.HOME_LANE) {
+      nextState = PIECE_STATES.HOME_LANE;
+    } else if (pathCell.type === CELL_TYPES.CENTER) {
+      nextState = PIECE_STATES.FINISHED;
+    }
+
+    return {
+      ...pieces,
+      [animatingPiece.pieceId]: {
+        ...original,
+        stepIndex: targetStep,
+        currentTrackIndex: pathCell.trackIndex,
+        state: nextState,
+      },
+    };
+  }, [pieces, animatingPiece]);
+
+  const visualOffsets = useMemo(() => getPieceVisualPositions(displayPieces, 'CLASSIC'), [displayPieces]);
 
   // Group pieces by coordinate for track & home lane
   const cellPiecesMap = useMemo(() => {
     const map = new Map();
-    Object.values(pieces).forEach((piece) => {
+    Object.values(displayPieces).forEach((piece) => {
       if (piece.state === PIECE_STATES.TRACK || piece.state === PIECE_STATES.HOME_LANE) {
         // Find cell coordinates
         grid.forEach((rowCells) => {
@@ -49,7 +81,7 @@ export function ClassicBoard({
       }
     });
     return map;
-  }, [pieces, grid]);
+  }, [displayPieces, grid]);
 
   // Helper to render a corner Home Base (6x6 area)
   const renderHomeBase = (color, gridRowStart, gridColStart, defaultAvatar) => {
@@ -59,7 +91,7 @@ export function ClassicBoard({
     const basePockets = CLASSIC_BASE_POCKETS[color] || [];
 
     // Get base pieces for this color
-    const basePieces = Object.values(pieces).filter(
+    const basePieces = Object.values(displayPieces).filter(
       (p) => p.playerColor === color && p.state === PIECE_STATES.BASE
     );
 
@@ -109,7 +141,7 @@ export function ClassicBoard({
   };
 
   // Pieces in center finish
-  const finishedPieces = Object.values(pieces).filter((p) => p.state === PIECE_STATES.FINISHED);
+  const finishedPieces = Object.values(displayPieces).filter((p) => p.state === PIECE_STATES.FINISHED);
 
   return (
     <div className="classic-board-wrapper">
@@ -177,6 +209,7 @@ export function ClassicBoard({
                 legalMoves={legalMoves}
                 onPieceClick={onPieceClick}
                 visualOffsets={visualOffsets}
+                animatingPiece={animatingPiece}
               />
             );
           })

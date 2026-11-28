@@ -31,6 +31,8 @@ export function App() {
     resetAllScores,
     startNewGame,
     updateSettings,
+    animatingPiece,
+    isAnimating,
   } = useGame();
 
   // Modals state
@@ -104,8 +106,6 @@ export function App() {
                   isCurrentTurn={player.id === currentPlayer.id}
                   score={state.scores[player.id] || 0}
                   pieces={state.pieces}
-                  onAdjustScore={adjustScore}
-                  onResetScore={resetPlayerScore}
                 />
               ))}
             </div>
@@ -120,6 +120,7 @@ export function App() {
               currentPlayer={currentPlayer}
               legalMoves={state.legalMoves}
               onPieceClick={handlePieceClick}
+              animatingPiece={animatingPiece}
             />
           </section>
 
@@ -133,11 +134,10 @@ export function App() {
               gameStatus={state.gameStatus}
               onRoll={rollDice}
               legalMovesCount={state.legalMoves.length}
+              isAnimating={isAnimating}
             />
 
             <GameControls
-              undoCount={state.undoStack.length}
-              onUndo={undoMove}
               onResetAllScores={handleOpenResetAllScores}
             />
 

@@ -7,6 +7,7 @@ export function GameBoard({
   currentPlayer,
   legalMoves,
   onPieceClick,
+  animatingPiece = null,
 }) {
   return (
     <div className="game-board-container">
@@ -16,6 +17,7 @@ export function GameBoard({
         currentPlayer={currentPlayer}
         legalMoves={legalMoves}
         onPieceClick={onPieceClick}
+        animatingPiece={animatingPiece}
       />
     </div>
   );

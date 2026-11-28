@@ -1,4 +1,4 @@
-# 🎲 Ludo Master — Complete 2 to 4 Player Casual Board Game
+#  Ludo Master — Complete 2 to 4 Player Casual Board Game
 
 A complete, production-quality, responsive single-page web implementation of the classic casual board game **Ludo**, architected with **React 18**, **Vite**, and **Web Audio API**.
 
@@ -7,7 +7,7 @@ Supports **2, 3, and 4 local players** on the same device with the traditional *
 
 ---
 
-## 📸 Screenshots & Gameplay Preview
+##  Screenshots & Gameplay Preview
 
 ### 1. Interactive 15×15 Board & Live Gameplay
 Active turn indicator, pulsing legal move indicators, 3D dice panel, real-time scorecards, and live event ledger.
@@ -28,13 +28,14 @@ Configurable 2, 3, or 4 player modes with customizable player names and avatars.
 
 ---
 
-## 🌟 Key Features
+##  Key Features
 
 - **Multi-Player Support (2 to 4 Players)**:
   - Supports 2, 3, or 4 local players.
   - Interactive **New Game Setup Modal** to configure player counts (2, 3, or 4), custom names, and avatars.
   - Classic 15×15 board engine with Red, Blue, Green, and Yellow houses.
 - **Complete Ludo Rules & Game Mechanics**:
+  - **Coin Jumping Animation**: Smooth, polished step-by-step upward arc animation as coins hop across cells, landing with natural squash-and-stretch.
   - **Base Release**: Pieces require a roll of **6** to enter the track from their home pocket.
   - **Legal Move Highlighter**: Eligible pieces glow and pulse when a valid move is available.
   - **Captures**: Landing on an opponent piece on a non-safe track square captures it, sending it back to base and awarding an extra turn.
@@ -42,13 +43,11 @@ Configurable 2, 3, or 4 player modes with customizable player names and avatars.
   - **Home Lanes & Exact Finish**: Dedicated colored lanes leading inward; center finish requires an exact dice roll without overshooting.
   - **Extra Turns**: Earned on rolling a 6, capturing an opponent piece, or finishing a piece in the center.
   - **Consecutive Sixes Rule**: Rolling 3 consecutive 6s forfeits the turn to prevent infinite rolls.
-- **Automatic Scoring Engine & Scoreboard**:
+- **Automatic Scoring Engine & Clean Scoreboard**:
   - **+10 Points**: Awarded to a player each time one of their pieces reaches home (transition to finished, once per piece).
   - **-5 Points**: Deducted from a player each time one of their pieces is captured by an opponent piece.
-  - Scores can go below zero and are purely informational.
-  - Manual secondary controls (`+1`, `-1`, `Reset`) with full activity ledger logging.
-  - Global `Reset All Scores` with a confirmation modal.
-  - Snapshot Undo restores exact scores and board state.
+  - Minimal, clean scorecard displaying real-time player scores.
+  - Global `Reset All Scores` with confirmation dialog.
 - **Interactive 3D-Styled Dice Panel**:
   - Realistic randomized dice roll (1–6) with shake and roll animation.
   - Global `Reset All Scores` with a confirmation modal (does not disturb the board).
@@ -71,7 +70,7 @@ Configurable 2, 3, or 4 player modes with customizable player names and avatars.
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 - **Frontend Framework**: [React 18](https://react.dev/)
 - **Build Tool**: [Vite 6](https://vitejs.dev/)
@@ -83,7 +82,7 @@ Configurable 2, 3, or 4 player modes with customizable player names and avatars.
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 Mini project - Ludo/
@@ -95,11 +94,11 @@ Mini project - Ludo/
 │   │   ├── GameBoard.jsx        # Classic 15x15 board container
 │   │   ├── ClassicBoard.jsx     # 15x15 mathematical Ludo grid
 │   │   ├── BoardCell.jsx        # Individual cell with track, safe star, and piece stacking
-│   │   ├── Piece.jsx            # 3D gloss pawn with crown & legal move pulse ring
-│   │   ├── PlayerCard.jsx       # Scorecard with piece progress and manual +/- controls
+│   │   ├── Piece.jsx            # 3D gloss pawn with jumping animation, crown & legal move pulse
+│   │   ├── PlayerCard.jsx       # Scorecard with piece progress and clean score display
 │   │   ├── PlayerSetup.jsx      # New game setup modal (2-4 players, custom names & avatars)
 │   │   ├── Dice.jsx             # Animated 3D dice cube
-│   │   ├── GameControls.jsx     # Undo move and reset scores controls
+│   │   ├── GameControls.jsx     # Reset scores control
 │   │   ├── GameStatus.jsx       # Turn indicator banner and status messages
 │   │   ├── RecentMoves.jsx      # Activity feed of game events
 │   │   ├── RulesModal.jsx       # Rules explanation modal
@@ -149,7 +148,7 @@ Mini project - Ludo/
 
 ---
 
-## 🚀 How to Install and Run
+##  How to Install and Run
 
 ### Prerequisites
 - Node.js (v18 or higher recommended; tested on v26)
@@ -187,7 +186,7 @@ npm run preview
 
 ---
 
-## 🧪 Automated Testing
+##  Automated Testing
 
 A comprehensive suite of **39 automated tests** covering game geometry, rules, movement, turn management, captures, victory states, scoreboard, and UI components is included.
 
@@ -207,7 +206,7 @@ npm test
 
 ---
 
-## 📖 Official Game Rules
+##  Official Game Rules
 
 1. **Entering the Board**: Each player starts with 4 pieces in base. Rolling a **6** allows a piece to leave base and occupy the starting square.
 2. **Clockwise Movement**: Pieces move clockwise along the perimeter track based on the dice value.

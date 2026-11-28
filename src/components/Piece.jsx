@@ -8,6 +8,7 @@ import { COLOR_CONFIG } from '../game/constants';
 export function Piece({
   piece,
   isLegal = false,
+  isJumping = false,
   onClick,
   offset = { offsetX: 0, offsetY: 0, scale: 1 },
 }) {
@@ -23,7 +24,7 @@ export function Piece({
   return (
     <div
       onClick={handleClick}
-      className={`ludo-piece ${isLegal ? 'is-legal-move' : ''}`}
+      className={`ludo-piece ${isLegal ? 'is-legal-move' : ''} ${isJumping ? 'is-jumping' : ''}`}
       style={{
         '--piece-color': colorConf.hex,
         '--piece-border': colorConf.border,
@@ -40,7 +41,7 @@ export function Piece({
         </div>
         <div className="piece-skirt" />
       </div>
-      {isLegal && <div className="piece-pulse-ring" />}
+      {isLegal && !isJumping && <div className="piece-pulse-ring" />}
     </div>
   );
 }

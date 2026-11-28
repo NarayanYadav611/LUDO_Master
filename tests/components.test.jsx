@@ -5,6 +5,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { Header } from '../src/components/Header';
 import { Dice } from '../src/components/Dice';
 import { PlayerCard } from '../src/components/PlayerCard';
+import { GameControls } from '../src/components/GameControls';
 import { PlayerSetup } from '../src/components/PlayerSetup';
 import { RulesModal } from '../src/components/RulesModal';
 import { SettingsModal } from '../src/components/SettingsModal';
@@ -62,9 +63,7 @@ describe('UI Component Tests', () => {
     expect(onRoll).toHaveBeenCalled();
   });
 
-  it('renders PlayerCard with manual score adjustments', () => {
-    const onAdjustScore = vi.fn();
-    const onResetScore = vi.fn();
+  it('renders PlayerCard with clean score display and no +/- adjustment buttons', () => {
     const pieces = initializePieces(DEFAULT_PLAYERS.slice(0, 4), BOARD_MODES.CLASSIC);
 
     render(
@@ -73,26 +72,31 @@ describe('UI Component Tests', () => {
         isCurrentTurn={true}
         score={3}
         pieces={pieces}
-        onAdjustScore={onAdjustScore}
-        onResetScore={onResetScore}
       />
     );
 
     expect(screen.getByText('Player 1')).toBeDefined();
-    expect(screen.getByText('3')).toBeDefined(); // Current score
+    expect(screen.getByText('3')).toBeDefined(); // Current score remains visible
     expect(screen.getByText('Active')).toBeDefined();
 
-    const addBtn = screen.getByTitle('Add +1 to score');
-    fireEvent.click(addBtn);
-    expect(onAdjustScore).toHaveBeenCalledWith('p1', 1);
+    // Verify + and - score adjustment buttons are completely removed
+    expect(screen.queryByTitle('Add +1 to score')).toBeNull();
+    expect(screen.queryByTitle('Subtract 1 from score')).toBeNull();
+    expect(screen.queryByLabelText('Add 1 score')).toBeNull();
+    expect(screen.queryByLabelText('Subtract 1 score')).toBeNull();
+  });
 
-    const subBtn = screen.getByTitle('Subtract 1 from score');
-    fireEvent.click(subBtn);
-    expect(onAdjustScore).toHaveBeenCalledWith('p1', -1);
+  it('renders GameControls with Reset Scores and completely without Undo button', () => {
+    const onResetAllScores = vi.fn();
+    render(<GameControls onResetAllScores={onResetAllScores} />);
 
-    const resetBtn = screen.getByTitle("Reset this player's score to 0");
-    fireEvent.click(resetBtn);
-    expect(onResetScore).toHaveBeenCalledWith('p1');
+    expect(screen.getByText('Reset Scores')).toBeDefined();
+    // Verify Undo button is completely absent
+    expect(screen.queryByText('Undo Move')).toBeNull();
+    expect(screen.queryByText(/Undo/i)).toBeNull();
+
+    fireEvent.click(screen.getByText('Reset Scores'));
+    expect(onResetAllScores).toHaveBeenCalled();
   });
 
   it('renders PlayerSetup modal and offers exactly 2, 3 and 4 players', () => {

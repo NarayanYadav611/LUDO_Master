@@ -338,6 +338,62 @@
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
 }
 
+/* COIN JUMPING ANIMATION */
+@keyframes coinHopArc {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  35% {
+    /* Upward parabolic arc with subtle vertical stretch */
+    transform: translateY(-16px) scale(0.92, 1.14);
+  }
+  75% {
+    /* Smooth descent */
+    transform: translateY(-2px) scale(1, 1);
+  }
+  88% {
+    /* Natural landing squash */
+    transform: translateY(1.5px) scale(1.12, 0.88);
+  }
+  100% {
+    /* Natural settle */
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes shadowHop {
+  0% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  35% {
+    /* Shadow shrinks and softens at arc peak */
+    transform: scale(0.65);
+    opacity: 0.16;
+  }
+  88% {
+    /* Shadow expands and darkens on landing impact */
+    transform: scale(1.18);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+}
+
+.ludo-piece.is-jumping {
+  z-index: 60 !important;
+}
+
+.ludo-piece.is-jumping .piece-body {
+  animation: coinHopArc 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.ludo-piece.is-jumping .piece-shadow {
+  animation: shadowHop 150ms ease-in-out both;
+}
+
 /* Extended Board (SVG) */
 .extended-svg-container {
   width: 100%;

@@ -10,6 +10,7 @@ export function Dice({
   gameStatus,
   onRoll,
   legalMovesCount,
+  isAnimating = false,
 }) {
   const [displayValue, setDisplayValue] = useState(diceValue || 1);
   const colorConf = COLOR_CONFIG[currentPlayer?.color] || COLOR_CONFIG.red;
@@ -29,7 +30,7 @@ export function Dice({
     };
   }, [isRolling, diceValue]);
 
-  const canRoll = gameStatus === GAME_STATUS.WAITING_ROLL && !isRolling;
+  const canRoll = gameStatus === GAME_STATUS.WAITING_ROLL && !isRolling && !isAnimating;
 
   // Dice Pip positions
   const renderPips = (val) => {
@@ -100,6 +101,8 @@ export function Dice({
       <div className="dice-feedback-prompt">
         {isRolling ? (
           <p className="prompt-text rolling">Rolling dice...</p>
+        ) : isAnimating ? (
+          <p className="prompt-text rolling">Moving piece...</p>
         ) : gameStatus === GAME_STATUS.WAITING_MOVE ? (
           <p className="prompt-text pick-move">
             <Sparkles size={14} className="prompt-sparkle" />

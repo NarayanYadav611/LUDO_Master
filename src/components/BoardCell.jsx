@@ -12,6 +12,7 @@ export function BoardCell({
   legalMoves = [],
   onPieceClick,
   visualOffsets = {},
+  animatingPiece = null,
 }) {
   const { type, playerColor, isSafe, isStart, trackIndex, homeLaneIndex, row, col } = cell;
 
@@ -66,11 +67,15 @@ export function BoardCell({
           {pieces.map((piece) => {
             const isLegal = legalMoves.some((m) => m.pieceId === piece.id);
             const offset = visualOffsets[piece.id] || { offsetX: 0, offsetY: 0, scale: 1 };
+            const isJumping = Boolean(animatingPiece && animatingPiece.pieceId === piece.id);
+            const pieceKey = isJumping ? `${piece.id}_hop_${animatingPiece.hopCount}` : piece.id;
+
             return (
               <Piece
-                key={piece.id}
+                key={pieceKey}
                 piece={piece}
                 isLegal={isLegal}
+                isJumping={isJumping}
                 onClick={onPieceClick}
                 offset={offset}
               />

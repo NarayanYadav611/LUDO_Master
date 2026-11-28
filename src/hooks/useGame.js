@@ -1,11 +1,14 @@
-import { useReducer, useCallback, useEffect } from 'react';
+import { useReducer, useCallback, useEffect, useState, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import {
   gameReducer,
   getInitialGameState,
   ACTION_TYPES,
 } from '../game/gameEngine';
-import { GAME_STATUS } from '../game/constants';
+import { GAME_STATUS, PIECE_STATES } from '../game/constants';
+import { getPlayerPath } from '../game/gameUtils';
+import { calculateMoveDestination } from '../game/movement';
+import { checkForCapture } from '../game/captures';
 import { useSound } from './useSound';
 import { useLocalStorage } from './useLocalStorage';
 
@@ -18,6 +21,16 @@ export function useGame() {
     undefined,
     () => getInitialGameState(4, null, savedSettings)
   );
+
+  const [animatingPiece, setAnimatingPiece] = useState(null);
+  const animationTimersRef = useRef([]);
+
+  // Clean up animation timers on unmount
+  useEffect(() => {
+    return () => {
+      animationTimersRef.current.forEach(clearTimeout);
+    };
+  }, []);
 
   // Trigger victory celebration when winner is crowned
   useEffect(() => {
@@ -51,7 +64,7 @@ export function useGame() {
 
   // Roll dice action with animation and audio
   const rollDice = useCallback(() => {
-    if (state.gameStatus !== GAME_STATUS.WAITING_ROLL || state.isRolling || state.winner) {
+    if (state.gameStatus !== GAME_STATUS.WAITING_ROLL || state.isRolling || state.winner || animatingPiece !== null) {
       return;
     }
 
@@ -64,25 +77,86 @@ export function useGame() {
         type: ACTION_TYPES.ROLL_DICE_COMPLETE,
       });
     }, 550);
-  }, [state.gameStatus, state.isRolling, state.winner, sound]);
+  }, [state.gameStatus, state.isRolling, state.winner, animatingPiece, sound]);
 
-  // Piece click handler
+  // Piece click handler with smooth multi-cell hopping animation
   const handlePieceClick = useCallback((pieceId) => {
+    if (animatingPiece !== null) {
+      return; // Prevent animation conflicts or rapid clicks
+    }
     const isLegal = state.legalMoves.some((m) => m.pieceId === pieceId);
     if (!isLegal || state.gameStatus !== GAME_STATUS.WAITING_MOVE) {
       return;
     }
 
-    const move = state.legalMoves.find((m) => m.pieceId === pieceId);
+    const piece = state.pieces[pieceId];
+    const playerPath = getPlayerPath(piece.playerColor, state.boardMode);
+    const destination = calculateMoveDestination(piece, state.diceValue, playerPath, state.settings);
 
-    // Audio cue
-    sound.playPieceMove();
+    // Compute sequence of step indices to animate across
+    let stepsToAnimate = [];
+    if (piece.state === PIECE_STATES.BASE) {
+      // Single jump from base pocket out onto starting square (stepIndex 0)
+      stepsToAnimate = [0];
+    } else {
+      // Sequential step advancement along track or home lane
+      const fromStep = piece.stepIndex;
+      const toStep = destination.stepIndex;
+      for (let s = fromStep + 1; s <= toStep; s++) {
+        stepsToAnimate.push(s);
+      }
+    }
 
-    dispatch({
-      type: ACTION_TYPES.SELECT_PIECE_MOVE,
-      payload: { pieceId },
+    if (stepsToAnimate.length === 0) {
+      sound.playPieceMove();
+      dispatch({
+        type: ACTION_TYPES.SELECT_PIECE_MOVE,
+        payload: { pieceId },
+      });
+      return;
+    }
+
+    // Clear any pending timers
+    animationTimersRef.current.forEach(clearTimeout);
+    animationTimersRef.current = [];
+
+    const STEP_DURATION = 150; // ms per cell hop
+
+    stepsToAnimate.forEach((stepIdx, idx) => {
+      const timer = setTimeout(() => {
+        sound.playPieceMove();
+
+        setAnimatingPiece({
+          pieceId,
+          stepIndex: stepIdx,
+          hopCount: idx + 1,
+        });
+
+        // When reaching the final step destination
+        if (idx === stepsToAnimate.length - 1) {
+          const finalTimer = setTimeout(() => {
+            setAnimatingPiece(null);
+
+            // Audio cues for captures or reaching center finish
+            const captureResult = checkForCapture(piece, destination.cell, state.pieces, state.settings);
+            if (captureResult.capturedPiece) {
+              sound.playCapture();
+            } else if (destination.isFinished) {
+              sound.playFinish();
+            }
+
+            dispatch({
+              type: ACTION_TYPES.SELECT_PIECE_MOVE,
+              payload: { pieceId },
+            });
+          }, STEP_DURATION);
+          animationTimersRef.current.push(finalTimer);
+        }
+      }, idx * STEP_DURATION);
+
+      animationTimersRef.current.push(timer);
     });
-  }, [state.legalMoves, state.gameStatus, sound]);
+  }, [animatingPiece, state.legalMoves, state.gameStatus, state.pieces, state.diceValue, state.boardMode, state.settings, sound]);
 
   const undoMove = useCallback(() => {
     if (state.undoStack.length === 0) return;
@@ -108,6 +182,10 @@ export function useGame() {
   }, []);
 
   const startNewGame = useCallback((playerCount, players, settings) => {
+    animationTimersRef.current.forEach(clearTimeout);
+    animationTimersRef.current = [];
+    setAnimatingPiece(null);
+
     if (settings) {
       setSavedSettings(settings);
     }
@@ -136,5 +214,7 @@ export function useGame() {
     resetAllScores,
     startNewGame,
     updateSettings,
+    animatingPiece,
+    isAnimating: Boolean(animatingPiece),
   };
 }

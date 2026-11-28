@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, Minus, RotateCcw, CheckCircle, Home, Compass } from 'lucide-react';
+import { CheckCircle, Home, Compass } from 'lucide-react';
 import { COLOR_CONFIG } from '../game/constants';
 import { getPlayerPieceStats } from '../game/gameUtils';
 
@@ -8,8 +8,6 @@ export function PlayerCard({
   isCurrentTurn,
   score = 0,
   pieces,
-  onAdjustScore,
-  onResetScore,
 }) {
   const colorConf = COLOR_CONFIG[player.color] || COLOR_CONFIG.red;
   const stats = getPlayerPieceStats(player.color, pieces);
@@ -77,38 +75,11 @@ export function PlayerCard({
         </div>
       </div>
 
-      {/* Manual Score Section */}
+      {/* Score Section */}
       <div className="player-score-section">
         <div className="score-display">
           <span className="score-label">Score</span>
           <span className={`score-value ${score < 0 ? 'score-negative' : ''}`}>{score}</span>
-        </div>
-        <div className="score-controls-group">
-          <button
-            onClick={() => onAdjustScore(player.id, 1)}
-            className="btn-score btn-score-add"
-            title="Add +1 to score"
-            aria-label="Add 1 score"
-          >
-            <Plus size={14} />
-          </button>
-          <button
-            onClick={() => onAdjustScore(player.id, -1)}
-            className="btn-score btn-score-sub"
-            title="Subtract 1 from score"
-            aria-label="Subtract 1 score"
-          >
-            <Minus size={14} />
-          </button>
-          <button
-            onClick={() => onResetScore(player.id)}
-            disabled={score === 0}
-            className="btn-score btn-score-reset"
-            title="Reset this player's score to 0"
-            aria-label="Reset score"
-          >
-            <RotateCcw size={12} />
-          </button>
         </div>
       </div>
     </div>
